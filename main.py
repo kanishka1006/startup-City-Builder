@@ -187,7 +187,7 @@ building_colors = {
 
 office_button = pygame.Rect(680, 550, 135, 42)
 marketing_button = pygame.Rect(835, 550, 135, 42)
-rd_button = pygame.Rect(680, 630, 135, 42)
+rd_button = pygame.Rect(680, 599, 135, 42)
 tech_campus_button = pygame.Rect(835, 599, 135, 42)
 cloud_button = pygame.Rect(680, 648, 135, 42)
 
@@ -318,6 +318,12 @@ while running:
             elif rd_button.collidepoint(mouse_x, mouse_y):
                 current_building = 3
                 print("Selected: R&D Lab")
+            elif tech_campus_button.collidepoint(mouse_x, mouse_y):
+                current_building = 10
+                print("Selected: Tech Campus")
+            elif cloud_button.collidepoint(mouse_x, mouse_y):
+                current_building = 11
+                print("Selected: Cloud Data Center")
 
             col = (mouse_x - GRID_OFFSET_X) // CELL_SIZE
             row = (mouse_y - GRID_OFFSET_Y) // CELL_SIZE
@@ -2232,9 +2238,11 @@ while running:
     rd_name = button_font.render("R&D", True, HUD_TEXT)
     rd_price = button_font.render("Rs.250", True, HUD_TEXT)
     tech_name = button_font.render("TECH CAMPUS", True, HUD_TEXT)
-    tech_price = button_font.render("Rs.500", True, HUD_TEXT)
+    tech_price = button_font.render(
+        "Rs.500" if is_building_unlocked(10) else "LOCKED", True, HUD_TEXT)
     cloud_name = button_font.render("CLOUD DATA", True, HUD_TEXT)
-    cloud_price = button_font.render("Rs.800", True, HUD_TEXT)
+    cloud_price = button_font.render(
+        "Rs.800" if is_building_unlocked(11) else "LOCKED", True, HUD_TEXT)
 
     # Office button
     screen.blit(office_name, office_name.get_rect(
@@ -2267,7 +2275,7 @@ while running:
     screen.blit(cloud_name, cloud_name.get_rect(
         center =(cloud_button.centerx, cloud_button.centery - 10)
     ))
-    screen.blt(cloud_price, cloud_price.get_rect(
+    screen.blit(cloud_price, cloud_price.get_rect(
         center=(cloud_button.centerx, cloud_button.centery + 12)
     ))
 
