@@ -39,3 +39,24 @@ building_income = {
     10: 60,
     11: 90
 }
+building_unlock_requirements = {
+    1: {},
+    2: {},
+    3: {},
+    4: {},
+    5: {},
+    6: {},
+    7: {},
+    8: {},
+    9: {},
+    10: {
+        "employees": 10,
+        "innovation": 10
+    },
+    11: {
+        "employees": 20,
+        "users": 100,
+        "innovation": 30,
+        "reputation":10
+    }
+}
